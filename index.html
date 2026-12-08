@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0E0E0E">
+<title>Abrantes Fit</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-180.png">
+<style>
+@font-face{font-family:Anton;src:url(fonts/Anton-Regular.ttf);font-display:swap}
+:root{--y:#FFC400;--b:#0E0E0E;--card:#1A1A1A;--line:#2A2A2A;--txt:#F2F2F2;--mut:#9A9A9A}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--b);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+header{position:sticky;top:0;z-index:5;background:var(--b);padding:calc(12px + env(safe-area-inset-top)) 16px 10px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line)}
+header img{width:40px;height:40px;border-radius:10px}
+h1,h2,.anton{font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:.5px;margin:0}
+h1{font-size:24px;color:var(--y)}
+header .sub{font-size:12px;color:var(--mut)}
+.tabs{display:flex;gap:8px;padding:14px 16px 4px}
+.tab{flex:1;border:2px solid var(--line);background:var(--card);color:var(--txt);border-radius:14px;padding:10px 4px;text-align:center}
+.tab b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:26px}
+.tab span{font-size:11px;color:var(--mut)}
+.tab.on{border-color:var(--y);background:var(--y);color:var(--b)}
+.tab.on span{color:#3a3000}
+.tab .next{display:block;font-size:10px;color:var(--y);margin-top:2px}
+.tab.on .next{color:var(--b)}
+main{padding:8px 16px}
+.progress{height:8px;background:var(--line);border-radius:8px;overflow:hidden;margin:8px 0 14px}
+.progress i{display:block;height:100%;background:var(--y);width:0;transition:width .3s}
+.ex{background:var(--card);border-radius:18px;margin-bottom:14px;overflow:hidden;border:1px solid var(--line)}
+.ex.done{border-color:var(--y)}
+.ex .media{position:relative;background:#fff}
+.ex .media img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
+.ex .num{position:absolute;top:10px;left:10px;background:var(--y);color:var(--b);font-family:Anton,Impact,sans-serif;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:18px}
+.ex .body{padding:12px 14px 14px}
+.ex h2{font-size:20px}
+.meta{color:var(--mut);font-size:13px;margin:4px 0 10px}
+.meta b{color:var(--y)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.sets{display:flex;gap:8px;margin:10px 0}
+.set{flex:1;height:48px;border-radius:12px;border:2px solid var(--line);background:#111;color:var(--txt);font-size:16px;font-weight:700}
+.set.ok{background:var(--y);border-color:var(--y);color:var(--b)}
+.load{display:flex;align-items:center;gap:4px;background:#111;border:2px solid var(--line);border-radius:12px;padding:0 8px;height:44px}
+.load input{width:44px;background:none;border:0;color:var(--txt);font-size:18px;font-weight:700;text-align:center;outline:none}
+.load small{color:var(--mut)}
+.last{font-size:12px;color:var(--mut)}
+.btn{border:0;border-radius:12px;padding:12px 11px;font-weight:700;font-size:14px;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn.y{background:var(--y);color:var(--b)}
+.btn.g{background:#262626;color:var(--txt)}
+.tip{font-size:13px;color:#cfcfcf;margin-top:10px;line-height:1.4;display:none}
+.ex.open .tip{display:block}
+.finish{width:100%;padding:16px;font-size:18px;margin:6px 0 20px;font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:1px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#111;border-top:1px solid var(--line);display:flex;padding:8px 8px calc(8px + env(safe-area-inset-bottom));z-index:6}
+nav button{flex:1;background:none;border:0;color:var(--mut);font-size:12px;padding:6px;display:flex;flex-direction:column;align-items:center;gap:2px}
+nav button svg{width:24px;height:24px}
+nav button.on{color:var(--y)}
+.timer{position:fixed;left:16px;right:16px;bottom:calc(78px + env(safe-area-inset-bottom));background:var(--y);color:var(--b);border-radius:18px;padding:12px 16px;display:none;align-items:center;gap:12px;z-index:7;box-shadow:0 8px 30px rgba(0,0,0,.6)}
+.timer.show{display:flex}
+.timer .t{font-family:Anton,Impact,sans-serif;font-size:34px;min-width:84px}
+.timer .lbl{flex:1;font-size:13px;font-weight:600}
+.timer button{background:var(--b);color:var(--y);border:0;border-radius:10px;padding:10px 12px;font-weight:700}
+.hist .item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.hist .item .top{display:flex;justify-content:space-between;align-items:center}
+.hist .badge{background:var(--y);color:var(--b);font-family:Anton,Impact,sans-serif;border-radius:8px;padding:2px 10px;font-size:18px}
+.hist ul{margin:8px 0 0;padding-left:18px;color:#cfcfcf;font-size:13px}
+.empty{color:var(--mut);text-align:center;padding:40px 10px}
+.stats{display:flex;gap:10px;margin:10px 0 16px}
+.stat{flex:1;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+.stat b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:28px;color:var(--y)}
+.stat span{font-size:11px;color:var(--mut)}
+.hidden{display:none}
+.toast{position:fixed;top:calc(70px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);background:var(--y);color:var(--b);padding:10px 16px;border-radius:12px;font-weight:700;z-index:9;display:none}
+</style>
+</head>
+<body>
+<header>
+  <img src="icons/logo-header.png" alt="">
+  <div><h1>ABRANTES FIT</h1><div class="sub" id="hoje"></div></div>
+</header>
+
+<section id="vTreino">
+  <div class="tabs" id="tabs"></div>
+  <main>
+    <div class="progress"><i id="prog"></i></div>
+    <div id="lista"></div>
+    <button class="btn y finish" id="btnFim">FINALIZAR TREINO</button>
+  </main>
+</section>
+
+<section id="vHist" class="hidden">
+  <main class="hist">
+    <div class="stats">
+      <div class="stat"><b id="sTotal">0</b><span>treinos feitos</span></div>
+      <div class="stat"><b id="sSemana">0</b><span>nesta semana</span></div>
+      <div class="stat"><b id="sSeq">0</b><span>semanas seguidas</span></div>
+    </div>
+    <div id="histLista"></div>
+  </main>
+</section>
+
+<div class="timer" id="timer">
+  <div class="t" id="tVal">0:00</div>
+  <div class="lbl">Descanso<br><span id="tEx"></span></div>
+  <button id="tMais">+15s</button>
+  <button id="tPular">Pular</button>
+</div>
+<div class="toast" id="toast"></div>
+
+<nav>
+  <button class="on" data-v="vTreino"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 10h2V7h2v10H5v-3H3v-4zm16-3h2v3h2v4h-2v3h-2V7zM8 11h8v2H8v-2zM7 5h2v14H7V5zm8 0h2v14h-2V5z"/></svg>Treino</button>
+  <button data-v="vHist"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 3a9 9 0 0 0-9 9H1l4 4 4-4H6a7 7 0 1 1 2.05 4.95l-1.42 1.42A9 9 0 1 0 13 3zm-1 5v5l4.25 2.52.77-1.28-3.52-2.09V8H12z"/></svg>Histórico</button>
+</nav>
+
+<script src="app.js"></script>
+</body>
+</html>
